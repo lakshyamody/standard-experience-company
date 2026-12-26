@@ -42,31 +42,6 @@ export function Split({ text, as: As = "h2", className = "h2", id }: { text: str
   )
 }
 
-/** Native modal dialog: focus trap, Escape and backdrop click included. */
-export function Modal({ open, onClose, label, children, className = "" }: { open: boolean; onClose: () => void; label: string; children: React.ReactNode; className?: string }) {
-  const ref = React.useRef<HTMLDialogElement>(null)
-  React.useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    if (open && !d.open) d.showModal()
-    if (!open && d.open) d.close()
-    document.documentElement.toggleAttribute("data-modal", open)
-    return () => document.documentElement.removeAttribute("data-modal")
-  }, [open])
-  return (
-    <dialog ref={ref} className={"modal " + className} aria-labelledby={label} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
-      {open && (
-        <div className="modal-in">
-          <button className="modal-x" onClick={onClose} aria-label="Close">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
-          </button>
-          {children}
-        </div>
-      )}
-    </dialog>
-  )
-}
-
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
   if (!el) return

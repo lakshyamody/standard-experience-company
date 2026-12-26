@@ -1,7 +1,9 @@
 import * as React from "react"
 import { BOOTH, BRAND, GREETING, NAV, OCCASIONS, STEPS, WHATSAPP_NUMBER } from "@/content"
-import { Arrow, Concept, Modal, Photo, scrollToId, Split } from "@/components/ui"
+import { Arrow, Concept, Photo, scrollToId, Split } from "@/components/ui"
+import { KineticNavigation } from "@/components/ui/sterling-gate-kinetic-navigation"
 import { FrameStudio } from "@/components/FrameStudio"
+import { GreeterRobot } from "@/components/GreeterRobot"
 import { Contact } from "@/components/Contact"
 import { storyboard } from "@/motion"
 
@@ -12,7 +14,6 @@ const go = (id: string) => (e: React.MouseEvent) => {
 
 function Nav() {
   const [active, setActive] = React.useState("")
-  const [menu, setMenu] = React.useState(false)
   const [solid, setSolid] = React.useState(false)
 
   React.useEffect(() => {
@@ -27,35 +28,7 @@ function Nav() {
     }
   }, [])
 
-  const pick = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
-    setMenu(false)
-    requestAnimationFrame(() => scrollToId(id))
-  }
-
-  return (
-    <>
-      <header className="nav" data-solid={solid || undefined}>
-        <div className="nav-in">
-          <a className="brand" href="#top" onClick={go("top")}>{BRAND}</a>
-          <nav className="links" aria-label="Main">
-            {NAV.map((n) => (
-              <a key={n.id} href={"#" + n.id} aria-current={active === n.id || undefined} onClick={go(n.id)}>{n.label}</a>
-            ))}
-          </nav>
-          <a className="btn btn-light nav-cta" href="#contact" onClick={go("contact")}>Enquire</a>
-          <button className="burger" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setMenu(true)}><i /><i /></button>
-        </div>
-      </header>
-      <Modal open={menu} onClose={() => setMenu(false)} label="menu-h" className="menu">
-        <p className="brand" id="menu-h">{BRAND}</p>
-        <nav aria-label="Menu">
-          {NAV.map((n) => <a key={n.id} href={"#" + n.id} onClick={pick(n.id)}>{n.label}</a>)}
-        </nav>
-        <a className="btn btn-light btn-xl" href="#contact" onClick={pick("contact")}>Enquire for Your Event <Arrow /></a>
-      </Modal>
-    </>
-  )
+  return <KineticNavigation brand={BRAND} items={NAV} active={active} solid={solid} onNavigate={scrollToId} />
 }
 
 /** The pinned photo booth. Scrolling takes the next picture. */
@@ -156,6 +129,7 @@ export default function App() {
               <a className="btn btn-line btn-xl" href="#experience" onClick={go("experience")}>Explore the Experience</a>
             </div>
           </div>
+          <GreeterRobot hero />
           <a className="cue" href="#experience" onClick={go("experience")} aria-label="Scroll to the experience"><i /></a>
           <Concept />
         </section>
@@ -212,7 +186,10 @@ export default function App() {
         </section>
 
         <section className="sec wrap how" id="how" aria-labelledby="how-h">
-          <Split text="We Bring the Experience to You." id="how-h" />
+          <div className="how-head">
+            <Split text="We Bring the Experience to You." id="how-h" />
+            <GreeterRobot />
+          </div>
           <ol>{STEPS.map((s, i) => <li key={s} data-rv><span aria-hidden="true">{i + 1}</span><p>{s}</p></li>)}</ol>
         </section>
 
