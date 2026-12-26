@@ -1,0 +1,9 @@
+node_modules
+dist
+data/
+.env
+.env.*
+!.env.example
+.vercel
+previous-version.zip
+.DS_Store
