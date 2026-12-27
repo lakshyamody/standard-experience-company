@@ -1,6 +1,6 @@
 import * as React from "react"
 import { checkAll, checkField, FIELDS, rows, type Values } from "@/enquiry"
-import { EVENT_TYPES, FORM_ENDPOINT, WHATSAPP_NUMBER } from "@/content"
+import { ROBOT, EVENT_TYPES, FORM_ENDPOINT, WHATSAPP_NUMBER } from "@/content"
 import { Arrow, Split } from "./ui"
 
 const today = () => {
@@ -120,7 +120,7 @@ export function Contact({ preset }: { preset: { type: string } | null }) {
     <section className="sec contact wrap" id="contact" aria-labelledby="contact-h">
       <div className="contact-side">
         <Split text="Tell Us About Your Event." id="contact-h" />
-        <p className="lede">Share what you know so far. We'll reply to talk through the robot, the photo booth and your venue.</p>
+        <p className="lede">Share what you know so far. We'll reply to talk through {ROBOT}, the photo booth and your venue.</p>
         {WHATSAPP_NUMBER && (
         <a className="btn btn-line" href={wa} target="_blank" rel="noreferrer">
           <svg className="wa" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
