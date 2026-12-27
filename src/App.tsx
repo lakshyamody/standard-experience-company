@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BOOTH, BRAND, GREETING, NAV, OCCASIONS, STEPS, WHATSAPP_NUMBER } from "@/content"
+import { BOOTH, BRAND, GREETING, NAV, OCCASIONS, ROBOT, STEPS, WHATSAPP_NUMBER } from "@/content"
 import { Arrow, Concept, Photo, scrollToId, Split } from "@/components/ui"
 import { KineticNavigation } from "@/components/ui/sterling-gate-kinetic-navigation"
 import { FrameStudio } from "@/components/FrameStudio"
@@ -123,7 +123,7 @@ export default function App() {
           <div className="hero-shade" />
           <div className="wrap hero-copy">
             <h1 className="h1">Give Your Guests an Experience They'll Never Forget.</h1>
-            <p>A humanoid robot photo booth and interactive greeting experience designed to make weddings, corporate events and brand activations unforgettable.</p>
+            <p>Meet {ROBOT}, a humanoid robot photo booth and interactive greeting experience designed to make weddings, corporate events and brand activations unforgettable.</p>
             <div className="row">
               <a className="btn btn-light btn-xl" href="#contact" onClick={go("contact")}>Enquire for Your Event <Arrow /></a>
               <a className="btn btn-line btn-xl" href="#experience" onClick={go("experience")}>Explore the Experience</a>
@@ -137,19 +137,19 @@ export default function App() {
         <section className="sec" id="experience" aria-labelledby="exp-h">
           <div className="wrap head">
             <Split text="Meet Your Event's Most Unexpected Guest." id="exp-h" />
-            <p className="lede" data-rv>Imagine walking into an event and being greeted by a real humanoid robot. Guests can interact with it, pose for photographs and take home a memory unlike any other.</p>
+            <p className="lede" data-rv>Imagine walking into an event and being greeted by {ROBOT}, a real humanoid robot. Guests can interact with it, pose for photographs and take home a memory unlike any other.</p>
           </div>
           <div className="wide-art" data-zoom><Photo name="friends" alt="Three friends in black tie pose with the robot, all with folded arms" sizes="100vw" pos="70% 30%" /><Concept /></div>
           <div className="wrap blocks">
             <article data-rv>
               <div className="block-art"><Photo name="meet" alt="A guest laughs as the robot waves to her" sizes="(max-width: 819px) 100vw, 33vw" /></div>
-              <h3>Meet the Robot</h3>
-              <p>A humanoid robot welcomes guests and interacts with them.</p>
+              <h3>Meet {ROBOT}</h3>
+              <p>Our humanoid robot welcomes guests and interacts with them.</p>
             </article>
             <article data-rv>
               <div className="block-art"><Photo name="pose" alt="A guest high-fives the robot for a photograph" sizes="(max-width: 819px) 100vw, 33vw" /></div>
               <h3>Strike a Pose</h3>
-              <p>Guests take fun, professionally captured photographs with the robot.</p>
+              <p>Guests take fun, professionally captured photographs with {ROBOT}.</p>
             </article>
             <article data-rv>
               <div className="block-art keep">
@@ -173,6 +173,14 @@ export default function App() {
           </div>
         </section>
 
+        <section className="sec wrap moves" id="moves" aria-labelledby="moves-h">
+          <div className="moves-head">
+            <Split text={`${ROBOT} Does More Than Wave.`} id="moves-h" />
+            <p className="lede" data-rv>Posing with guests, taking the photo, showing the way, joining the dance floor. Choose a moment to see it.</p>
+          </div>
+          <GreeterRobot />
+        </section>
+
         <section className="sec" id="occasions" aria-labelledby="occ-h">
           <div className="wrap"><Split text="Made for Every Occasion." id="occ-h" /></div>
           <div className="occ">
@@ -186,10 +194,7 @@ export default function App() {
         </section>
 
         <section className="sec wrap how" id="how" aria-labelledby="how-h">
-          <div className="how-head">
-            <Split text="We Bring the Experience to You." id="how-h" />
-            <GreeterRobot />
-          </div>
+          <Split text="We Bring the Experience to You." id="how-h" />
           <ol>{STEPS.map((s, i) => <li key={s} data-rv><span aria-hidden="true">{i + 1}</span><p>{s}</p></li>)}</ol>
         </section>
 

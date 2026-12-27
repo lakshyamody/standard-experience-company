@@ -7,6 +7,8 @@ import type { ImageName } from "./images"
                     WhatsApp links are hidden if this is empty.
 ------------------------------------------------------------------- */
 export const BRAND = "Standard Experience Company"
+/** The robot's name */
+export const ROBOT = "Naman"
 export const FORM_ENDPOINT = "/api/enquiry"
 export const WHATSAPP_NUMBER = "917208396725"
 
@@ -21,8 +23,8 @@ export const NAV = [
 /** The five beats of the pinned photo booth scene. `pos` and `phonePos` are the photo's focal point on wide and narrow screens. The last one shows the photos on a phone. */
 export const BOOTH: { text: string; image: ImageName; alt: string; pos: string; phonePos: string }[] = [
   { text: "A real humanoid robot becomes the centrepiece of your photo booth", image: "couple", alt: "A couple in formal Indian wear laugh with a waving humanoid robot between them", pos: "60% 50%", phonePos: "77% 50%" },
-  { text: "Guests can pose alongside the robot", image: "friends", alt: "Three friends in black tie fold their arms to match the robot's pose", pos: "10% 50%", phonePos: "73% 50%" },
-  { text: "The robot performs programmed gestures and poses", image: "highfive", alt: "A guest in a silver gown high-fives the robot", pos: "70% 50%", phonePos: "92% 50%" },
+  { text: `Guests can pose alongside ${ROBOT}`, image: "friends", alt: "Three friends in black tie fold their arms to match the robot's pose", pos: "10% 50%", phonePos: "73% 50%" },
+  { text: `${ROBOT} performs programmed gestures and poses`, image: "highfive", alt: "A guest in a silver gown high-fives the robot", pos: "70% 50%", phonePos: "92% 50%" },
   { text: "Professional photography captures the interaction", image: "hero", alt: "Wedding guests laugh around the robot under chandeliers", pos: "0% 50%", phonePos: "58% 50%" },
   { text: "Guests receive their photographs digitally", image: "couple", alt: "", pos: "60% 50%", phonePos: "77% 50%" },
 ]
@@ -48,5 +50,5 @@ export const EVENT_TYPES = [...OCCASIONS.map((o) => o.type), "Private event", "S
 export const STEPS = [
   "Tell us about your event.",
   "We customise the experience and set everything up at your venue.",
-  "Your guests meet the robot, take photographs and enjoy the experience.",
+  `Your guests meet ${ROBOT}, take photographs and enjoy the experience.`,
 ]
